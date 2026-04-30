@@ -1,0 +1,12 @@
+[
+    { "id": "1", "lot": 1, "description": "Old telephone poles (Lubombo C/S)", "qty": 10, "amount": 250.00 },
+    { "id": "2", "lot": 2, "description": "Old telephone poles (Lubombo C/S)", "qty": 10, "amount": 250.00 },
+    { "id": "3", "lot": 3, "description": "Old telephone poles (Lubombo C/S)", "qty": 10, "amount": 250.00 },
+    { "id": "95", "lot": 95, "description": "Wooden pallets", "qty": 30, "amount": 10.00 },
+    { "id": "96", "lot": 96, "description": "Office cabinet - old", "qty": 1, "amount": 200.00 },
+    { "id": "99", "lot": 99, "description": "Earth auger machine - old", "qty": 1, "amount": 1500.00 },
+    { "id": "100", "lot": 100, "description": "Scrap tyres", "qty": 83, "amount": 150.00 },
+    { "id": "120", "lot": 120, "description": "Toyota Hilux legend tail gate", "qty": 1, "amount": 500.00 },
+    { "id": "121", "lot": 121, "description": "3M X 2M Container – damaged", "qty": 1, "amount": 1500.00 }
+  ]
+  

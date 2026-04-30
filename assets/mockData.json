@@ -1,0 +1,60 @@
+{
+    "user": {
+      "id": "user123",
+      "name": "John Doe",
+      "email": "john.doe@example.com",
+      "balance": 1250.75,
+      "phone": "+123456789",
+      "category": "Broadband Services"
+    },
+    "categories": [
+      "Broadband Services",
+      "Postal Services",
+      "Courier Services",
+      "Philately",
+      "Fault Reporting",
+      "Whistle Blowing",
+      "Update Info",
+      "Change Password"
+    ],
+    "promotions": [
+      {
+        "id": "promo1",
+        "title": "Summer Sale: Get 20% off on Broadband!",
+        "image": "https://via.placeholder.com/300x100?text=Summer+Sale"
+      }
+    ],
+    "services": [
+      {
+        "id": "broadband",
+        "name": "Broadband Services",
+        "icon": "wifi"
+      },
+      {
+        "id": "postal",
+        "name": "Postal Services",
+        "icon": "mail"
+      },
+      {
+        "id": "courier",
+        "name": "Courier Services",
+        "icon": "local-shipping"
+      },
+      {
+        "id": "philately",
+        "name": "Philately",
+        "icon": "local-post-office"
+      },
+      {
+        "id": "fault",
+        "name": "Fault Reporting",
+        "icon": "build"
+      },
+      {
+        "id": "whistle",
+        "name": "Whistle Blowing",
+        "icon": "report"
+      }
+    ]
+  }
+  
