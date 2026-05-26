@@ -127,18 +127,31 @@ export default function broad_band(): JSX.Element {
   };
 
   const handlePaymentSubmitWrapper = async () => {
+
+  console.log("=== Payment Submission Debug ===");
+  console.log("Selected Payment:", selectedPayment?.id);
+  console.log("Amount value:", amount);
+  console.log("Amount type:", typeof amount);
+  console.log("Amount as float:", parseFloat(amount));
+  console.log("Telephone Number:", telephoneNumber);
+  console.log("Account Number:", accountNumber);
+  console.log("Cell Number:", cellNumber);
+  console.log("================================");
+
     if (!selectedPayment) {
       Alert.alert("Error", "No payment method selected.");
       return;
     }
 
-    // Validate required fields based on payment method
-    const required = selectedPayment.requires;
-    
-    if (required.includes('amount') && !amount) {
-      Alert.alert("Validation Error", "Please enter an amount.");
-      return;
-    }
+// Validate required fields based on payment method
+const required = selectedPayment.requires;
+
+// Validate amount if required by payment method
+if (required.includes('amount') && (!amount || amount.trim() === '' || parseFloat(amount) <= 0)) {
+  Alert.alert("Validation Error", "Please enter a valid amount.");
+  return;
+}
+
     
     if (required.includes('telephoneNumber') && !telephoneNumber) {
       Alert.alert("Validation Error", "Please enter your telephone number.");
@@ -166,7 +179,8 @@ export default function broad_band(): JSX.Element {
     }
 
     // Build formData based on payment method
-    const formData: any = { accountNumber };
+    const formData: any = { accountNumber,  amount: parseFloat(amount)
+    };
     
     if (selectedPayment.id === 'momo') {
       formData.momoNumber = cellNumber;
@@ -176,7 +190,7 @@ export default function broad_band(): JSX.Element {
     }
 
     await handlePaymentSubmit({
-      amount,
+      amount: parseFloat(amount),
       paymentType: "accountPayment",
       selectedMethod: selectedPayment,
       setLoading,
@@ -393,14 +407,21 @@ export default function broad_band(): JSX.Element {
                 )}
 
                 <Text style={styles.inputLabel}>Amount (E)</Text>
-                <TextInput
-                  style={styles.input}
-                  placeholder="Enter amount"
-                  value={amount}
-                  onChangeText={setAmount}
-                  keyboardType="numeric"
-                  placeholderTextColor="#999"
-                />
+<TextInput
+  style={[styles.input, !amount && amount !== '' && styles.inputError]}
+  placeholder="Enter amount"
+  value={amount}
+  onChangeText={(text) => {
+    // Only allow numbers and decimal point
+    const cleaned = text.replace(/[^0-9.]/g, '');
+    // Prevent multiple decimal points
+    const parts = cleaned.split('.');
+    const formatted = parts.length > 1 ? `${parts[0]}.${parts.slice(1).join('')}` : cleaned;
+    setAmount(formatted);
+  }}
+  keyboardType="decimal-pad"
+  placeholderTextColor="#999"
+/>
               </View>
 
               <TouchableOpacity 
@@ -638,9 +659,13 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.05)',
   },
   inputDisabled: {
-    backgroundColor: 'rgba(136, 136, 136, 0.2)',
-    borderColor: 'rgba(136, 136, 136, 0.3)',
-  },
+  backgroundColor: 'rgba(136, 136, 136, 0.2)',
+  borderColor: 'rgba(136, 136, 136, 0.3)',
+},
+inputError: {
+  borderColor: '#ff4444',
+  borderWidth: 2,
+},
   cancelButton: {
     paddingVertical: 12,
     alignItems: 'center',
